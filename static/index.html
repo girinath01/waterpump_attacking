@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Water Pump Lab</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="app__header">
+        <div>
+          <h1>Water Pump Lab</h1>
+          <p class="app__subtitle">ShockLab Scenario: Unauthorized Pump Control</p>
+        </div>
+        <div class="status-pill">LAB ONLINE</div>
+      </header>
+      <main class="grid">
+        <section class="panel panel--terminal">
+          <div class="panel__header">
+            <h2>Attack Terminal</h2>
+            <span class="prompt">shocklab@attacker:~$</span>
+          </div>
+          <div id="terminal-output" class="terminal__output"></div>
+          <div class="terminal__input">
+            <span class="prompt">shocklab@attacker:~$</span>
+            <input id="terminal-input" type="text" autocomplete="off" />
+          </div>
+          <div class="terminal__chips">
+            <button class="chip" data-cmd="help">help</button>
+            <button class="chip" data-cmd="status">status</button>
+            <button class="chip" data-cmd="scan">scan</button>
+            <button class="chip" data-cmd="recon">recon</button>
+            <button class="chip" data-cmd="attack start">attack start</button>
+            <button class="chip" data-cmd="reset">reset</button>
+          </div>
+        </section>
+
+        <section class="panel panel--visual">
+          <div class="tabs">
+            <button class="tab active" data-tab="process">Process View</button>
+            <button class="tab" data-tab="scada">SCADA</button>
+            <button class="tab" data-tab="topology">Topology</button>
+          </div>
+          <div class="tab-content active" id="tab-process">
+            <div class="process">
+              <div class="tank">
+                <div class="tank__fill" id="tank-fill"></div>
+                <div class="tank__label">
+                  <span>LEVEL</span>
+                  <strong id="level-value">42%</strong>
+                </div>
+              </div>
+              <div class="process__controls">
+                <div class="pump" id="pump-icon">
+                  <div class="pump__inner"></div>
+                  <span>PUMP</span>
+                </div>
+                <div class="flow" id="flow-indicator">FLOW</div>
+                <div class="alarm">
+                  <div class="alarm__light" id="alarm-light"></div>
+                  <span>ALARM</span>
+                </div>
+              </div>
+            </div>
+            <div class="timeline">
+              <h3>Last 60s</h3>
+              <div id="timeline-strip" class="timeline__strip"></div>
+            </div>
+          </div>
+          <div class="tab-content" id="tab-scada">
+            <iframe title="SCADA" src="/static/scada.html"></iframe>
+          </div>
+          <div class="tab-content" id="tab-topology">
+            <div class="topology">
+              <div class="node">Attacker</div>
+              <div class="link" id="link-a"></div>
+              <div class="node">PLC</div>
+              <div class="link" id="link-b"></div>
+              <div class="node">SCADA</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel panel--right">
+          <div class="objectives">
+            <h2>Quest Objectives</h2>
+            <ul>
+              <li data-key="discover_plc"><span>Discover PLC service</span></li>
+              <li data-key="identify_variable"><span>Identify control variable</span></li>
+              <li data-key="trigger_unauthorized"><span>Trigger unauthorized change</span></li>
+              <li data-key="observe_unsafe"><span>Observe unsafe behavior</span></li>
+              <li data-key="explain_detection"><span>Explain detection signal</span></li>
+            </ul>
+          </div>
+          <div class="alerts">
+            <h2>Live Alerts</h2>
+            <div class="alert" id="alert-writer">New writer detected</div>
+            <div class="alert" id="alert-safety">Safety rule violated</div>
+          </div>
+          <div class="events">
+            <h2>Event Stream</h2>
+            <div id="event-stream" class="events__stream"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
